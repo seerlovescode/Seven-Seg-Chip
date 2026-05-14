@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "Noah",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-c3-devkitm-1", "id": "esp", "top": 38.1, "left": 44.22, "attrs": {} },
+    { "type": "chip-sevseg-controller", "id": "chip1", "top": 39.42, "left": 206.4, "attrs": {} },
+    { "type": "wokwi-7segment", "id": "sevseg1", "top": 129.78, "left": 245.08, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 224.75,
+      "left": 67.2,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "chip1:VCC", "esp:3V3.1", "red", [ "h-19.2", "v-38.4", "h-192", "v86.4" ] ],
+    [ "chip1:RX", "esp:TX", "green", [ "h-28.8", "v-38.4" ] ],
+    [ "esp:GND.10", "chip1:GND", "black", [ "h0" ] ],
+    [ "chip1:SEG_C", "sevseg1:C", "green", [ "h11.41", "v134.4", "h-48" ] ],
+    [ "chip1:SEG_D", "sevseg1:D", "green", [ "h21.01", "v153.6", "h-76.8" ] ],
+    [ "chip1:SEG_E", "sevseg1:E", "green", [ "h30.61", "v172.8", "h-96" ] ],
+    [ "sevseg1:A", "chip1:SEG_A", "green", [ "v-27.96", "h-96", "v-28.8", "h0", "v-9.6" ] ],
+    [ "chip1:SEG_B", "sevseg1:B", "green", [ "h-9.6", "v163.2", "h115.2", "v-105.6" ] ],
+    [ "r1:2", "sevseg1:COM.1", "red", [ "v0", "h142.8" ] ],
+    [ "r1:1", "esp:5V.2", "red", [ "v0", "h-48", "v-67.2" ] ],
+    [ "sevseg1:F", "chip1:SEG_F", "green", [ "v-8.76", "h96", "v-67.2" ] ],
+    [ "sevseg1:G", "chip1:SEG_G", "green", [ "v-18.36", "h115.2", "v-67.2" ] ]
+  ],
+  "dependencies": {}
+}
